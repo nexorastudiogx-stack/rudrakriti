@@ -17,6 +17,8 @@ const sites=[
  ['https://ganeshgaikwadportfolio1.vercel.app/public/assets/aura-skin-lab.webp','AURA Skin Lab','https://brandidentity-iota.vercel.app/','https://www.behance.net/gallery/260053631/AURA-Skin-Lab-Brand-Identity-UXUI'],
  ['thumb-gallery-04.jpg','Lens in Pocket',lens]
 ].map(([src,title,url,caseStudy])=>({src:src.startsWith('https://')?src:'assets/'+src,title,url,caseStudy}));
+const webDimensions=[[1200,750],[1200,675],[1200,939],[1200,693],[1440,810],[900,615]];
+const photoDimensions=[[900,506],[900,506],[900,795],[900,506],[900,615],[640,900],[900,615],[606,900],[638,900],[638,900],[900,506],[900,506],[638,900],[638,900],[507,900],[506,900],[675,900],[675,900],[900,615],[675,900],[900,615],[638,900],[638,900],[900,506],[638,900],[638,900],[675,900],[675,900],[638,900],[638,900],[506,900],[506,900]];
 const box=document.querySelector('#lightbox'),large=document.querySelector('#large');
 const projectDialog=document.createElement('dialog');
 projectDialog.className='project-dialog';projectDialog.id='studio-project-dialog';
@@ -61,7 +63,7 @@ function build(key){
    const link=document.createElement(key==='web'&&!isProject?'a':'button');
    if (isProject){link.type='button';link.setAttribute('aria-haspopup','dialog');link.setAttribute('aria-label',item.title+' — choose live website or Behance');link.onclick=()=>openProject(item,link)}
    else if(key==='web'){link.href=item.url;link.target='_blank';link.rel='noopener'}
-   const img=document.createElement('img');img.src=item.thumb||item.src;img.alt=item.title;img.loading='lazy';img.decoding='async';
+   const img=document.createElement('img');img.src=item.thumb||item.src;img.alt=item.title;img.loading='lazy';img.decoding='async';const size=(key==='web'?webDimensions:photoDimensions)[i];if(size){img.width=size[0];img.height=size[1];img.style.setProperty('--media-ratio',size[0]+' / '+size[1]);}
    link.append(img,info);
    if(key==='photo')link.onclick=()=>{large.src=item.src;large.alt=item.title;box.showModal()};
    card.append(link);
