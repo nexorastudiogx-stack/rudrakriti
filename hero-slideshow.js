@@ -1,0 +1,8 @@
+(()=>{const hero=document.querySelector('.cinematic-hero');if(!hero)return;
+const sources=['23','10','01','11','00','03'].map(id=>'assets/gallery-'+id+'.jpg');
+const slides=[...hero.querySelectorAll('.cinematic-slide')];const counter=hero.querySelector('.cinematic-count');const pauseButton=hero.querySelector('.cinematic-pause');const motion=matchMedia('(prefers-reduced-motion: reduce)');let active=0,index=0,timer=0,request=0,paused=motion.matches;
+const updatePause=()=>{pauseButton.textContent=paused?'▶':'Ⅱ';pauseButton.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')};
+function schedule(){clearTimeout(timer);if(!paused&&!document.hidden)timer=setTimeout(()=>show(index+1),9500)}
+function show(next){clearTimeout(timer);next=(next+sources.length)%sources.length;const ticket=++request;const incoming=slides[1-active];const img=new Image();img.onload=()=>{if(ticket!==request)return;incoming.src=img.src;incoming.classList.add('is-active');slides[active].classList.remove('is-active');active=1-active;index=next;counter.textContent=String(index+1).padStart(2,'0')+' / '+String(sources.length).padStart(2,'0');schedule()};img.onerror=()=>{if(ticket===request)schedule()};img.src=sources[next]}
+hero.querySelector('.cinematic-prev').addEventListener('click',()=>show(index-1));hero.querySelector('.cinematic-next').addEventListener('click',()=>show(index+1));pauseButton.addEventListener('click',()=>{paused=!paused;updatePause();schedule()});document.addEventListener('visibilitychange',schedule);motion.addEventListener?.('change',e=>{if(e.matches){paused=true;updatePause();schedule()}});updatePause();schedule();
+})();
