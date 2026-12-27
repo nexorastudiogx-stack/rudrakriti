@@ -33,3 +33,23 @@ nav a{transition:color .2s}
 .action:hover{transform:translateY(-3px);border-color:#ef7611}
 @media(max-width:800px){.hero{grid-template-columns:1fr;min-height:auto}.hero-art{border-radius:46% 46% 8px 8px;transform:none}.hero h1{font-size:clamp(49px,12vw,90px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Preserve complete photographs and connected Devanagari lettering. */
+.hero{background:radial-gradient(circle at 75% 25%,#ea76100c,transparent 38%),#141414}
+.hero:before{display:none}
+.hero h1{white-space:normal;overflow:visible;color:#f5f1e8;letter-spacing:0;line-height:1.35;font-size:clamp(48px,7vw,112px);padding:.12em 0}
+.hero-art{height:auto;min-width:0;border-radius:14px;transform:none;box-shadow:none;border:1px solid #ffffff20;background:#1d1d1d;overflow:hidden}
+.hero-photo{width:100%;height:auto;object-fit:contain;display:block}
+.hero-art:hover .hero-photo{transform:none}
+.art-shade{background:linear-gradient(0deg,#000a,transparent 25%)}
+.work{background:#1b1b1a}
+.lower{background:#141414}
+.story{background:#20201e}
+.card,.services article{background:#242422;border-color:#ffffff1a}
+.photo-grid .card img{aspect-ratio:auto;object-fit:contain;width:100%;height:auto;max-height:none}
+.photo-grid .card a:hover img,.photo-grid .card button:hover img{transform:none}
+.photo-grid{align-items:start}
+.card img,.card video{object-fit:contain}
+.toggle{background:#ffffff0a}
+@media(max-width:800px){.hero h1{font-size:clamp(44px,11vw,80px)}.hero-art{height:auto;border-radius:12px}}
+
