@@ -53,3 +53,43 @@ nav a{transition:color .2s}
 .toggle{background:#ffffff0a}
 @media(max-width:800px){.hero h1{font-size:clamp(44px,11vw,80px)}.hero-art{height:auto;border-radius:12px}}
 
+/* Rudrakriti studio identity */
+:root{--brand-ink:#20221f;--brand-paper:#f3eee4;--brand-saffron:#ef7611;--brand-muted:#625c53;--brand-line:#d8cec0}
+body{background:var(--brand-paper);color:var(--brand-ink)}
+.top{background:var(--brand-paper);border-color:var(--brand-line);padding:20px 6%}
+.identity,.identity small,.subtitle,nav{color:var(--brand-ink)}
+nav a:hover{color:#ab4700}
+.hero{background:var(--brand-paper);padding:7% 6%;gap:7%;grid-template-columns:1fr 1fr}
+.hero h1{color:var(--brand-ink);font-weight:800}
+.hero-copy p{color:var(--brand-muted)}
+.kicker{color:#a74606}
+.kicker i{background:var(--brand-saffron)}
+.subtitle{color:var(--brand-ink)}
+.hero-art{border-radius:4px;background:#e5dbcd;border:8px solid #fffaf2;box-shadow:16px 16px 0 #e7791c;transform:none}
+.hero-art .photo-caption{color:#fff}
+.work{background:var(--brand-ink);border:0;padding:clamp(64px,8vw,130px) 6%}
+.work h2,.work .section-head{color:var(--brand-paper)}
+.work .section-head p{color:#cfc8bd}
+.work .kicker{color:#ffad67}
+.toggle-wrap{background:none}
+.toggle{background:#ffffff0c;border-color:#ffffff44}
+.toggle button,.toggle button[aria-selected=true]{color:#fff9f0}
+.card{background:#30312e;border-color:#ffffff25;color:#fff9f0;border-radius:6px}
+.card small{color:#d4cabd}
+.photo-grid .card img{background:#f3eee4}
+.lower{background:var(--brand-paper);border-color:var(--brand-line);padding-inline:6%}
+.lower h2{color:var(--brand-ink)}
+.lower p,.services p{color:var(--brand-muted)}
+.services article{background:#faf6ee;border-color:#d9cfc1;color:var(--brand-ink);border-radius:5px}
+.services article:hover{border-color:var(--brand-saffron)}
+.service-icon{background:#f5ddc4;border-color:#e3c29f}
+.services a{color:#9b3e00}
+.story{background:#e97616}
+.story .kicker,.story h2,.story p,.story-text p:first-child{color:#211c16}
+.story-text{border-color:#74370d66}
+.story-mark{background:transparent}
+.story .action{color:#211c16;border-color:#422d1d99}
+#about .action,#contact .action:not(.orange),.top .action{color:var(--brand-ink);border-color:#a89c8c}
+footer{background:#20221f;color:#ccc4b9;border:0;padding:30px 6%}
+@media(max-width:800px){.hero{padding:45px 6% 70px}.hero-art{box-shadow:8px 8px 0 #e7791c}}
+
