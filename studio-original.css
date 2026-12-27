@@ -417,3 +417,13 @@ body:has(.cinematic-hero) .hero-divider{background:#181817}
 
 @media(min-width:801px){.cinematic-hero{padding-top:clamp(95px,12vh,150px);padding-bottom:clamp(82px,10vh,112px)}.cinematic-logo{width:min(660px,100%);margin-bottom:16px}.cinematic-bottom{bottom:24px}}
 .cinematic-copy{text-transform:uppercase;letter-spacing:.025em;font-size:clamp(14px,1.15vw,18px)}
+
+/* Rich portfolio background with the established violet and lime palette. */
+.work-section{position:relative;isolation:isolate;background-color:#251c93;background-image:radial-gradient(ellipse at 90% 8%,#5145ff 0%,transparent 52%),radial-gradient(ellipse at 8% 95%,#3522ad 0%,transparent 58%);color:#f5f1ff}
+.work-section .section-heading h2,.work-section .section-heading .heading-aside p{color:#f5f1ff}
+.work-section .eyebrow,.work-section .accent{color:#c4ff00}
+.work-section .studio-work-toggle{background:#f5f1ff;border-color:#17114d;box-shadow:0 6px 20px #17114d66}
+.work-section .card{border-color:#17114d;box-shadow:4px 5px 0 #17114d}
+.work-section .category-links .action{background:#f5f1ff;border-color:#f5f1ff;color:#17114d}
+.work-section .category-links strong{color:#f5f1ff}
+.work-section .video-grid video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#25213f}

@@ -20,8 +20,8 @@ const box=document.querySelector('#lightbox'),large=document.querySelector('#lar
 const cache=new Map();
 const videoObserver=new IntersectionObserver(entries=>{
  entries.forEach(({target, isIntersecting})=>{
-  if(isIntersecting&&!target.getAttribute('src')){target.preload='metadata';target.src=target.dataset.src}
-  if(!isIntersecting)target.pause();
+  if(isIntersecting&&target.isConnected){target.play().catch(()=>{});}
+  else target.pause();
  });
 },{rootMargin:'160px'});
 function makeLink(label,url){const a=document.createElement('a');a.className='action';a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener';return a}
@@ -38,7 +38,7 @@ function build(key){
   const title=document.createElement('strong');title.textContent=item.title;
   const tag=document.createElement('small');tag.textContent=key==='web'?'Website':key==='photo'?'Photography':'Film';info.append(title,tag);
   if(key==='video'){
-   const video=document.createElement('video');video.dataset.src=item.src;video.controls=true;video.preload='none';video.playsInline=true;videoObserver.observe(video);card.append(video,info);
+   const video=document.createElement('video');video.src=item.src;video.controls=true;video.preload='auto';video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.setAttribute('playsinline','');videoObserver.observe(video);card.append(video,info);
   }else{
    const link=document.createElement(key==='web'?'a':'button');
    if(key==='web'){link.href=item.url;link.target='_blank';link.rel='noopener'}
@@ -60,6 +60,7 @@ function selectTab(key,focus=false){
  indicator.classList.remove('moving'); void indicator.offsetWidth; indicator.style.transform='translateX('+index*100+'%)'; indicator.classList.add('moving');
  if(!cache.has(key))cache.set(key,build(key));
  panel.replaceChildren(cache.get(key));
+ if(key==='video'){panel.querySelectorAll('video').forEach(v=>{videoObserver.unobserve(v);videoObserver.observe(v);});}
  if(focus)tabs[index].focus();
 }
 tabs.forEach((t,i)=>{
