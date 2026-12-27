@@ -595,3 +595,12 @@ html.studio-webview{overscroll-behavior-y:none}
 .studio-refresh .refresh-icon{display:inline-grid;place-items:center;width:23px;height:23px;background:#ff8700;border-radius:50%;font-size:16px}
 .studio-refresh.refreshing .refresh-icon{animation:studioRefreshSpin .8s linear infinite}
 @keyframes studioRefreshSpin{to{transform:rotate(360deg)}}
+
+/* Center the Hindi wordmark precisely; balance the left emblem with an equal grid column. */
+.monochrome-hero .cinematic-logo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4.7fr) minmax(0,1fr);align-items:center;gap:clamp(8px,1.8vw,22px);width:min(960px,100%);margin-inline:auto}
+.monochrome-hero .cinematic-logo img.cinematic-emblem{grid-column:1;width:100%;max-width:128px;align-self:center;justify-self:center;margin-bottom:10%}
+.monochrome-hero .cinematic-wordmark-stack{grid-column:2;justify-self:center;width:100%}
+@media(max-width:640px){
+  .monochrome-hero .cinematic-logo{grid-template-columns:minmax(0,1fr) minmax(0,4.8fr) minmax(0,1fr);gap:5px}
+  .monochrome-hero .cinematic-logo img.cinematic-emblem{max-width:62px;margin-bottom:8%}
+}
