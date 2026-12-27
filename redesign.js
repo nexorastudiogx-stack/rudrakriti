@@ -11,12 +11,29 @@ const films=[
 ].map(([file,title])=>({src:'assets/'+file+'.mp4',title}));
 const sites=[
  ['vihanya.webp','Vihanya Industrial Solutions','https://vihanyaindustrialsolutions.app/'],
- ['amazonin.webp','Amazon Ecommerce Redesign','https://ecommerceredesign.vercel.app/'],
- ['floorpulse.webp','Floorpulse','https://ganeshgaikwadportfolio1.vercel.app/'],
- ['vasool.webp','Vasool','https://ganeshgaikwadportfolio1.vercel.app/'],
+ ['amazonin.webp','Amazon Ecommerce Redesign','https://ecommerceredesign.vercel.app/','https://www.behance.net/gallery/259922215/Amazonin-Redesigned-A-calmer-way-to-shop'],
+ ['floorpulse.webp','FloorPulse','https://floorpulseweb.vercel.app/#home','https://www.behance.net/gallery/258849165/FloorPulse-Every-breakdown-in-rupees'],
+ ['vasool.webp','Vasool','https://vasoolapp.vercel.app/index.html','https://www.behance.net/gallery/258633099/Vasool-B2B-Collections-App-UX-Case-Study'],
+ ['https://ganeshgaikwadportfolio1.vercel.app/public/assets/aura-skin-lab.webp','AURA Skin Lab','https://brandidentity-iota.vercel.app/','https://www.behance.net/gallery/260053631/AURA-Skin-Lab-Brand-Identity-UXUI'],
  ['thumb-gallery-04.jpg','Lens in Pocket',lens]
-].map(([src,title,url])=>({src:'assets/'+src,title,url}));
+].map(([src,title,url,caseStudy])=>({src:src.startsWith('https://')?src:'assets/'+src,title,url,caseStudy}));
 const box=document.querySelector('#lightbox'),large=document.querySelector('#large');
+const projectDialog=document.createElement('dialog');
+projectDialog.className='project-dialog';projectDialog.id='studio-project-dialog';
+projectDialog.setAttribute('aria-labelledby','studio-project-title');
+projectDialog.innerHTML='<button type="button" class="project-dialog-close" aria-label="Close project options">×</button><p class="project-dialog-label">PROJECT LINKS</p><h2 id="studio-project-title"></h2><p>Choose where you’d like to go.</p><div class="project-dialog-actions"><a class="project-dialog-live" target="_blank" rel="noopener noreferrer">View live website ↗</a><a class="project-dialog-case" target="_blank" rel="noopener noreferrer">View Behance case study ↗</a></div>';
+document.body.append(projectDialog);
+let projectTrigger=null;
+function openProject(item,trigger){
+ projectTrigger=trigger;
+ projectDialog.querySelector('#studio-project-title').textContent=item.title;
+ projectDialog.querySelector('.project-dialog-live').href=item.url;
+ projectDialog.querySelector('.project-dialog-case').href=item.caseStudy;
+ projectDialog.showModal();
+}
+projectDialog.querySelector('.project-dialog-close').onclick=()=>projectDialog.close();
+projectDialog.addEventListener('click',e=>{if(e.target!==projectDialog)return;const r=projectDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)projectDialog.close()});
+projectDialog.addEventListener('close',()=>{if(projectTrigger?.isConnected)projectTrigger.focus();projectTrigger=null});
 const cache=new Map();
 const videoObserver=new IntersectionObserver(entries=>{
  entries.forEach(({target, isIntersecting})=>{
@@ -40,8 +57,10 @@ function build(key){
   if(key==='video'){
    const video=document.createElement('video');video.src=item.src;video.controls=true;video.preload='auto';video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.setAttribute('playsinline','');videoObserver.observe(video);card.append(video,info);
   }else{
-   const link=document.createElement(key==='web'?'a':'button');
-   if(key==='web'){link.href=item.url;link.target='_blank';link.rel='noopener'}
+   const isProject=key==='web'&&!!item.caseStudy;
+   const link=document.createElement(key==='web'&&!isProject?'a':'button');
+   if (isProject){link.type='button';link.setAttribute('aria-haspopup','dialog');link.setAttribute('aria-label',item.title+' — choose live website or Behance');link.onclick=()=>openProject(item,link)}
+   else if(key==='web'){link.href=item.url;link.target='_blank';link.rel='noopener'}
    const img=document.createElement('img');img.src=item.thumb||item.src;img.alt=item.title;img.loading='lazy';img.decoding='async';
    link.append(img,info);
    if(key==='photo')link.onclick=()=>{large.src=item.src;large.alt=item.title;box.showModal()};
