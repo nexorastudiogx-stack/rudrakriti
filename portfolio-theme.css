@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--violet:#5145ff;--deep:#17114d;--lime:#c4ff00;--light:#f5f1ff;--lavender:#efedf9;--pink:#ff73c9}
+body{font-family:"DM Sans",Arial,sans-serif;background:var(--violet);color:var(--light)}
+.top{position:relative;margin:20px auto -80px;width:min(760px,92%);padding:9px 12px 9px 22px;border:0;border-radius:100px;background:#251c93;color:var(--light);z-index:5;box-shadow:0 7px 24px #17114d30}
+.identity,.identity small,nav{color:var(--light)}.identity{font-size:21px}.identity img{width:38px;height:38px}
+.top .action{color:var(--deep);background:var(--light);border:0}.top nav{gap:24px}
+.hero{min-height:780px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:150px 7% 90px;gap:44px;background-color:var(--violet);background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:48px 48px}
+.hero-copy{width:100%;max-width:1050px}.hero .kicker{justify-content:center;color:var(--light)}
+.hero h1{font-family:"Nirmala UI",sans-serif;font-size:clamp(62px,11vw,145px);font-weight:900;line-height:1.3;letter-spacing:0;color:var(--light);padding:.15em 0;margin:18px auto 0}
+.subtitle{color:var(--lime);font-size:clamp(15px,2.2vw,28px)}
+.hero-copy p{color:var(--light);margin:22px auto 28px;font-size:clamp(17px,2vw,22px);max-width:650px}
+.hero-art{width:min(750px,100%);height:auto;border:7px solid var(--light);border-radius:22px;background:var(--light);box-shadow:16px 16px 0 var(--lime)}
+.hero-photo{height:auto;width:100%;object-fit:contain}
+.action.orange{background:var(--lime);color:var(--deep);border-color:var(--lime)}
+.action{border-radius:100px}.work{background:var(--lavender);color:#171535;padding:100px 6%}
+.work h2,.work .section-head{color:#171535}.work .section-head p{color:#514d72}.work .kicker{color:var(--violet)}
+.work h2,.lower h2{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;font-weight:400}
+.work h2{font-size:clamp(52px,8vw,110px)}
+.toggle{background:#fff;border:2px solid var(--deep);box-shadow:5px 5px 0 var(--deep)}
+.toggle button,.toggle button[aria-selected=true]{color:var(--deep)}
+.liquid-indicator{background:linear-gradient(145deg,#ffffffbb,#c4ff00bb,#97e90099,#fff8);border-color:#a6e300;box-shadow:inset 0 1px 2px #fff,0 2px 6px #17114d33}
+.card{background:#fff;color:var(--deep);border:2px solid var(--deep);border-radius:20px;box-shadow:5px 5px 0 #17114d}
+.card small{color:#625b80}.card img,.photo-grid .card img{background:#fff}
+.lower{background:var(--lavender);color:var(--deep);border:0}
+.lower h2{color:var(--deep)}.lower p{color:#514d72}.kicker{color:var(--violet)}
+#services{background:var(--violet);color:var(--light)}
+#services h2{color:var(--light)}#services .kicker{color:var(--lime)}#services .section-copy{color:var(--light)}
+.services{grid-template-columns:repeat(3,1fr);gap:16px}
+.services article{min-height:210px;border:0;border-radius:22px;color:var(--deep);padding:26px;background:var(--lime)}
+.services article:nth-child(6n+2){background:var(--pink)}.services article:nth-child(6n+3){background:var(--deep);color:var(--light)}
+.services article:nth-child(6n+4){background:#dfd6ff}.services article:nth-child(6n+5){background:#f25255}.services article:nth-child(6n+6){background:#f1c433}
+.services article p{color:inherit}.service-icon{background:#ffffff40;border:0}
+.services a{color:inherit}
+.story{background:var(--pink)}.story .kicker,.story h2,.story p,.story-text p:first-child{color:var(--deep)}
+.story-text{border-color:#17114d55}.story .action{color:var(--deep);border-color:var(--deep)}
+#about{background:var(--lime)}#contact{background:var(--violet);color:var(--light)}
+#contact h2,#contact .kicker{color:var(--light)}
+#about .action{color:var(--deep);border-color:var(--deep)}
+footer{background:#251c93;color:var(--light)}
+@media(max-width:800px){.top{margin-bottom:-80px}.top nav{display:none}.hero{min-height:auto;padding:140px 6% 80px}.hero h1{font-size:clamp(49px,11vw,80px)}.hero-art{border-radius:16px}.services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.services{grid-template-columns:1fr}.toggle button{font-size:12px;padding:12px 4px}.identity{font-size:17px}.identity img{width:32px;height:32px}}
+
