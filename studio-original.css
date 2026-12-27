@@ -617,3 +617,33 @@ html.studio-webview{overscroll-behavior-y:none}
 .work-section .work-grid .card-info strong{min-width:0;line-height:1.35;overflow-wrap:anywhere}
 .work-section .work-grid .card-info small{white-space:nowrap;align-self:center}
 @media(max-width:640px){.work-section .work-grid .card-info{min-height:64px;padding:13px 14px;gap:8px}}
+
+/* Desktop uses aligned presentation frames; phones show each original image edge-to-edge. */
+.work-section .work-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.work-section .work-grid .card{max-width:100%;border-radius:16px;overflow:hidden}
+.work-section .work-grid .card-info{min-height:66px;padding:14px 16px}
+.work-section .web-grid .card:nth-child(1) img{background:#f6f1e9}
+.work-section .web-grid .card:nth-child(2) img{background:#151922}
+.work-section .web-grid .card:nth-child(3) img{background:#151b12}
+.work-section .web-grid .card:nth-child(4) img{background:#0b382c}
+.work-section .web-grid .card:nth-child(5) img{background:#861ab6}
+.work-section .web-grid .card:nth-child(6) img{background:#fff}
+.work-section .photo-grid .card img{background:#242422}
+@media(max-width:980px){
+  .work-section .work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+@media(max-width:640px){
+  .work-section .work-grid{grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+  .work-section .work-grid .card{border-radius:13px;width:100%;max-width:100%}
+  .work-section .web-grid .card img,.work-section .photo-grid .card img{
+    width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:transparent
+  }
+  .work-section .work-grid .card-info{flex:0 0 auto;min-height:57px;padding:12px 13px;gap:10px}
+  .work-section .work-grid .card-info strong{font-size:14px;line-height:1.35}
+  .work-section .work-grid .card-info small{font-size:11px;white-space:nowrap}
+  .work-section .category-links{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:17px}
+  .work-section .category-links strong{grid-column:1/-1;margin-bottom:2px}
+  .work-section .category-links .action{display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:11px 7px;min-height:40px;white-space:normal}
+  .work-section .studio-work-toggle{width:100%;max-width:100%;margin-left:0;margin-right:0}
+  .work-section .studio-work-toggle button{padding-inline:4px;font-size:12px}
+}
