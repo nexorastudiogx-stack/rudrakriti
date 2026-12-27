@@ -559,3 +559,39 @@ body:has(.monochrome-hero) .hero-divider{background:#dedbd5}
 }
 @media(max-width:380px){.monochrome-hero .cinematic-actions{gap:8px}.monochrome-hero .cinematic-button{padding-inline:13px}.studio-floater.capture{display:none}}
 @media(prefers-reduced-motion:reduce){.studio-floater,.hero-enter .cinematic-emblem,.hero-enter .cinematic-wordmark-stack>.cinematic-wordmark{animation:none!important}.hero-enter .wordmark-stages{display:none!important}}
+
+/* Single-image, soft-edged logo reveal; no duplicate artwork or slice handoffs. */
+.monochrome-hero.hero-preparing .cinematic-wordmark,
+.monochrome-hero.hero-preparing .cinematic-emblem{opacity:0}
+.monochrome-hero.hero-enter .cinematic-wordmark-stack>.cinematic-wordmark{animation:studioLogoSoftFade 1.1s ease-out both}
+.monochrome-hero.hero-enter .cinematic-emblem{animation:studioEmblemIn .78s cubic-bezier(.22,.66,.28,1) both}
+@keyframes studioLogoSoftFade{from{opacity:0}to{opacity:1}}
+@supports ((mask-image:linear-gradient(#000,transparent)) or (-webkit-mask-image:linear-gradient(#000,transparent))){
+  .monochrome-hero.hero-enter .cinematic-wordmark-stack>.cinematic-wordmark{
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 54%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 54%,transparent 100%);
+    -webkit-mask-size:250% 100%;mask-size:250% 100%;
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    animation:studioLogoSweep 1.55s cubic-bezier(.2,.65,.28,1) both
+  }
+  @keyframes studioLogoSweep{
+    0%{-webkit-mask-position:100% 0;mask-position:100% 0;opacity:1}
+    100%{-webkit-mask-position:0 0;mask-position:0 0;opacity:1}
+  }
+}
+.monochrome-hero .wordmark-stages{display:none!important}
+.studio-floater{will-change:transform;animation-timing-function:ease-in-out}
+@media(prefers-reduced-motion:reduce){
+  .monochrome-hero.hero-preparing .cinematic-wordmark,.monochrome-hero.hero-preparing .cinematic-emblem{opacity:1}
+  .monochrome-hero.hero-enter .cinematic-wordmark-stack>.cinematic-wordmark{animation:none!important;-webkit-mask:none!important;mask:none!important;opacity:1}
+}
+/* Pull-to-refresh feedback for touch Android WebView. */
+html.studio-webview{overscroll-behavior-y:none}
+.studio-refresh{position:fixed;top:12px;left:50%;display:flex;align-items:center;gap:9px;z-index:10001;
+  pointer-events:none;border:1px solid #1d1d1b26;border-radius:100px;padding:10px 15px;
+  font:700 12px/1.2 'DM Sans',Space,Arial,sans-serif;color:#1d1d1b;background:#f4f0e8;box-shadow:0 5px 18px #0002;
+  transform:translate3d(-50%,-130%,0);opacity:0;white-space:nowrap;
+}
+.studio-refresh .refresh-icon{display:inline-grid;place-items:center;width:23px;height:23px;background:#ff8700;border-radius:50%;font-size:16px}
+.studio-refresh.refreshing .refresh-icon{animation:studioRefreshSpin .8s linear infinite}
+@keyframes studioRefreshSpin{to{transform:rotate(360deg)}}
