@@ -604,3 +604,16 @@ html.studio-webview{overscroll-behavior-y:none}
   .monochrome-hero .cinematic-logo{grid-template-columns:minmax(0,1fr) minmax(0,4.8fr) minmax(0,1fr);gap:5px}
   .monochrome-hero .cinematic-logo img.cinematic-emblem{max-width:62px;margin-bottom:8%}
 }
+
+/* Consistent media frames and caption alignment across selected work. */
+.work-section .work-grid{align-items:stretch;grid-auto-rows:auto}
+.work-section .work-grid .card{display:flex;flex-direction:column;min-width:0;min-height:0}
+.work-section .work-grid .card>a,.work-section .work-grid .card>button{display:flex;flex:1 1 auto;flex-direction:column;min-width:0;text-align:left}
+.work-section .work-grid .card img,.work-section .work-grid .card video{display:block;width:100%;height:auto;flex:0 0 auto;object-fit:contain;object-position:center;min-width:0}
+.work-section .web-grid .card img{aspect-ratio:16/10;background:#e7e2d8}
+.work-section .photo-grid .card img{aspect-ratio:4/3;background:#e7e2d8}
+.work-section .video-grid .card video{aspect-ratio:16/9;background:#181817}
+.work-section .work-grid .card-info{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;flex:1 1 auto;min-height:70px;padding:15px 17px}
+.work-section .work-grid .card-info strong{min-width:0;line-height:1.35;overflow-wrap:anywhere}
+.work-section .work-grid .card-info small{white-space:nowrap;align-self:center}
+@media(max-width:640px){.work-section .work-grid .card-info{min-height:64px;padding:13px 14px;gap:8px}}
