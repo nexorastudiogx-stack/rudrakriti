@@ -647,3 +647,6 @@ html.studio-webview{overscroll-behavior-y:none}
   .work-section .studio-work-toggle{width:100%;max-width:100%;margin-left:0;margin-right:0}
   .work-section .studio-work-toggle button{padding-inline:4px;font-size:12px}
 }
+
+/* Reserve each original mobile image's dimensions even before lazy loading completes. */
+@media(max-width:640px){.work-section .web-grid .card img,.work-section .photo-grid .card img{aspect-ratio:var(--media-ratio,4/3);background:#e7e2d8}}
