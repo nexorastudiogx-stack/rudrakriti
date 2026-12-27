@@ -1,8 +1,0 @@
-.link-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
-.category-links{margin:20px 0}.category-links strong{margin-right:8px;font-size:20px}
-.liquid-indicator{backdrop-filter:none;-webkit-backdrop-filter:none;will-change:transform}
-.liquid-indicator:after{animation:none}
-.card{content-visibility:auto;contain-intrinsic-size:auto 340px}
-.card video{aspect-ratio:16/9;object-fit:contain}
-.hero-photo,.card img{image-rendering:auto}
-@media(prefers-reduced-motion:reduce){.liquid-indicator{will-change:auto}}
