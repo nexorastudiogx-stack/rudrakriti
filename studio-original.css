@@ -414,3 +414,6 @@ body:has(.cinematic-hero) .hero-divider{background:#181817}
 @media(max-width:800px){.cinematic-hero{padding:130px 6% 120px;min-height:100svh}.cinematic-slide{object-position:62% center}.cinematic-logo{width:min(630px,100%)}.cinematic-bottom{bottom:22px;flex-wrap:wrap;gap:10px}.cinematic-credit{font-size:9px;margin-left:0}.cinematic-scroll{margin-left:auto}}
 @media(max-width:480px){.cinematic-hero{padding:120px 5% 112px}.cinematic-logo{margin-bottom:20px}.cinematic-services{font-size:26px}.cinematic-bottom{left:5%;right:5%}.cinematic-credit{width:100%;text-align:left}.cinematic-button{font-size:12px;min-height:46px}.cinematic-button span{width:26px;height:26px}}
 @media(prefers-reduced-motion:reduce){.cinematic-slide,.cinematic-button{transition:none}}
+
+@media(min-width:801px){.cinematic-hero{padding-top:clamp(95px,12vh,150px);padding-bottom:clamp(82px,10vh,112px)}.cinematic-logo{width:min(660px,100%);margin-bottom:16px}.cinematic-bottom{bottom:24px}}
+.cinematic-copy{text-transform:uppercase;letter-spacing:.025em;font-size:clamp(14px,1.15vw,18px)}
